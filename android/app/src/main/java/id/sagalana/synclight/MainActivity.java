@@ -101,7 +101,7 @@ public class MainActivity extends Activity implements StatusListener {
         capMode = p.capMode;
         capBtn = button(capRow, capLabel());
         capBtn.setOnClickListener(new CapClick(this));
-        Button devBtn = button(capRow, "Disable HW Overlays");
+        Button devBtn = button(capRow, "Buka Developer options");
         devBtn.setOnClickListener(new DevClick(this));
         whiteBtn = button(capRow, "Tes Putih: OFF");
         whiteBtn.setOnClickListener(new WhiteClick(this));
@@ -284,6 +284,11 @@ public class MainActivity extends Activity implements StatusListener {
             picker.setEditing(false);
             return;
         }
+        View focused = getCurrentFocus();
+        if (focused != null) {
+            focused.clearFocus();
+            return;
+        }
         super.onBackPressed();
     }
 
@@ -395,9 +400,9 @@ public class MainActivity extends Activity implements StatusListener {
     }
 
     void onDevClicked() {
-        applyStatus("Di Developer options aktifkan: Disable HW overlays. "
-            + "Itu padanan global Ambilight fix SmartTube (TextureView): "
-            + "video dipaksa lewat GPU, bukan plane hardware, jadi ikut tertangkap.");
+        applyStatus("Jangan aktifkan Disable HW overlays. Setting itu dapat "
+            + "membuat layar Android TV tidak tampil. Jika sudah aktif, "
+            + "matikan di Developer options lalu restart perangkat.");
         try {
             startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
         } catch (Exception e) {
