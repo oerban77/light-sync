@@ -25,13 +25,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platforms;android-28" "build-tools;34.0.0"
+          sdkmanager --install "platforms;android-28" "build-tools;34.0.0"
 
       - name: Build signed APK
         working-directory: android
